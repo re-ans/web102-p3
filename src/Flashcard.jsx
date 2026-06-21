@@ -3,13 +3,26 @@ import './App.css'
 
 const Flashcard = ({ question, answer, category }) => {
   const [isFlipped, setIsFlipped] = useState(false)
+  const [userGuess, setUserGuess] = useState('')
+  const [feedback, setFeedback] = useState('') // 'correct', 'incorrect', or ''
 
-  // Reset the flip state whenever a new card is drawn
+  // Reset state when the card changes
   useEffect(() => {
     setIsFlipped(false)
+    setUserGuess('')
+    setFeedback('')
   }, [question])
 
-  // Map the category to a specific CSS class for dynamic coloring
+  const handleGuessSubmit = (e) => {
+    e.preventDefault()
+    // Simple validation (can be upgraded to fuzzy matching later)
+    if (userGuess.toLowerCase().trim() === answer.toLowerCase().trim()) {
+      setFeedback('correct')
+    } else {
+      setFeedback('incorrect')
+    }
+  }
+
   const getCategoryClass = (cat) => {
     switch (cat) {
       case 'Memory': return 'category-memory';
@@ -20,21 +33,37 @@ const Flashcard = ({ question, answer, category }) => {
   }
 
   return (
-    <div className={`flashcard-container ${getCategoryClass(category)}`} onClick={() => setIsFlipped(!isFlipped)}>
-      <div className={`flashcard-inner ${isFlipped ? 'is-flipped' : ''}`}>
-        
-        {/* FRONT OF CARD */}
-        <div className="flashcard-front">
-          <span className="category-badge">{category}</span>
-          <p className="question">{question}</p>
-        </div>
+    <div className="flashcard-wrapper">
+      <div className={`flashcard-container ${getCategoryClass(category)}`} onClick={() => setIsFlipped(!isFlipped)}>
+        <div className={`flashcard-inner ${isFlipped ? 'is-flipped' : ''}`}>
+          
+          <div className="flashcard-front">
+            <span className="category-badge">{category}</span>
+            <p className="question">{question}</p>
+          </div>
 
-        {/* BACK OF CARD */}
-        <div className="flashcard-back">
-          <p className="answer">{answer}</p>
-        </div>
+          <div className="flashcard-back">
+            <p className="answer">{answer}</p>
+          </div>
 
+        </div>
       </div>
+
+      {/* Input Form Below the Card */}
+      <form className="guess-form" onSubmit={handleGuessSubmit}>
+        <input 
+          type="text" 
+          value={userGuess}
+          onChange={(e) => setUserGuess(e.target.value)}
+          placeholder="Enter your guess..."
+          className={`guess-input ${feedback}`}
+          disabled={isFlipped}
+        />
+        <button type="submit" className="submit-button" disabled={isFlipped || !userGuess}>
+          Submit Guess
+        </button>
+      </form>
+      
     </div>
   )
 }

@@ -120,3 +120,90 @@ body {
 .next-button:hover {
   background-color: #535bf2;
 }
+
+/* --- NAVIGATION BUTTONS --- */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.nav-button {
+  background-color: #646cff;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.nav-button:disabled {
+  background-color: #444;
+  color: #888;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* --- GUESS FORM --- */
+.flashcard-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guess-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  width: 400px;
+}
+
+.guess-input {
+  flex-grow: 1;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background-color: #1e1e1e;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.submit-button {
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 1rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- VALIDATION FEEDBACK --- */
+.guess-input.correct {
+  border-color: #4ade80; /* Green */
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+}
+
+.guess-input.incorrect {
+  border-color: #f87171; /* Red */
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.5);
+}
+
+.shuffle-button {
+  background-color: #f59e0b; /* Amber color */
+}
+
+.shuffle-button:hover {
+  background-color: #d97706;
+}
